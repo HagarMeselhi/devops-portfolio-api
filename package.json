@@ -1,0 +1,16 @@
+{
+  "name": "devops-portfolio-api",
+  "version": "1.0.0",
+  "description": "A simple Node.js API used to demonstrate Docker and GitHub Actions CI/CD for DevOps portfolio.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "keywords": ["devops", "docker", "github-actions", "ci-cd", "nodejs"],
+  "author": "Hagar Meselhi",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.3"
+  }
+}
