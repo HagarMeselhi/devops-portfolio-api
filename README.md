@@ -1,5 +1,7 @@
 # DevOps Portfolio API
 
+![CI](https://github.com/HagarMeselhi/devops-portfolio-api/actions/workflows/ci.yml/badge.svg)
+
 A simple Node.js API created as part of my DevOps / Cloud / Platform Engineering portfolio.
 
 ## What this project demonstrates
@@ -9,7 +11,7 @@ A simple Node.js API created as part of my DevOps / Cloud / Platform Engineering
 - Creating a Dockerfile
 - Running the app with Docker Compose
 - Creating a GitHub Actions CI pipeline
-- Building a Docker image in CI
+- Building and publishing a Docker image to GitHub Container Registry
 
 ## Tech Stack
 
@@ -18,6 +20,7 @@ A simple Node.js API created as part of my DevOps / Cloud / Platform Engineering
 - Docker
 - Docker Compose
 - GitHub Actions
+- GitHub Container Registry
 
 ## API Endpoints
 
@@ -28,9 +31,11 @@ A simple Node.js API created as part of my DevOps / Cloud / Platform Engineering
 
 ## Run locally
 
-npm install  
-npm test  
-npm start  
+npm install
+
+npm test
+
+npm start
 
 Application runs on:
 
@@ -42,12 +47,25 @@ http://localhost:3000/health
 
 ## Run with Docker
 
-docker build -t devops-portfolio-api .  
-docker run -p 3000:3000 devops-portfolio-api  
+docker build -t devops-portfolio-api .
+
+docker run -p 3000:3000 devops-portfolio-api
 
 ## Run with Docker Compose
 
 docker compose up --build
+
+## Docker Image
+
+The CI pipeline publishes the Docker image to GitHub Container Registry:
+
+ghcr.io/hagarmeselhi/devops-portfolio-api:latest
+
+To pull and run the image:
+
+docker pull ghcr.io/hagarmeselhi/devops-portfolio-api:latest
+
+docker run -p 3000:3000 ghcr.io/hagarmeselhi/devops-portfolio-api:latest
 
 ## CI/CD
 
@@ -60,6 +78,7 @@ It performs:
 3. Install dependencies
 4. Run tests
 5. Build Docker image
+6. Publish Docker image to GHCR on main branch push
 
 ## Author
 
